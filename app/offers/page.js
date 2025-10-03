@@ -1,11 +1,15 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Navbar from '../../components/Navbar'
 
 export default function OffersPage() {
-  const offers = [
+  const [offers, setOffers] = useState([])
+
+  // Static default offers
+  const defaultOffers = [
     {
       title: 'Dubai Luxury Escape',
       image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&h=400&fit=crop',
@@ -61,6 +65,25 @@ export default function OffersPage() {
       badge: 'TRENDING'
     }
   ]
+
+  useEffect(() => {
+    // Load offers from localStorage and combine with default offers
+    const savedOffers = JSON.parse(localStorage.getItem('travelOffers') || '[]')
+    
+    // Format saved offers to match the expected structure
+    const formattedSavedOffers = savedOffers.map(offer => ({
+      title: offer.title,
+      image: offer.image,
+      description: offer.description,
+      originalPrice: offer.originalPrice ? `$${offer.originalPrice}` : null,
+      price: `$${offer.price}`,
+      discount: offer.originalPrice ? `${Math.round((1 - offer.price / offer.originalPrice) * 100)}% OFF` : 'SPECIAL PRICE',
+      badge: 'NEW'
+    }))
+    
+    // Combine default offers with saved offers (saved offers first to show them prominently)
+    setOffers([...formattedSavedOffers, ...defaultOffers])
+  }, [])
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
@@ -131,8 +154,10 @@ export default function OffersPage() {
 
                   <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
                     <div>
-                      <span className="text-gray-400 line-through text-sm">{offer.originalPrice}</span>
-                      <span className="text-3xl font-bold text-blue-600 ml-2">{offer.price}</span>
+                      {offer.originalPrice && (
+                        <span className="text-gray-400 line-through text-sm">{offer.originalPrice}</span>
+                      )}
+                      <span className={`text-3xl font-bold text-blue-600 ${offer.originalPrice ? 'ml-2' : ''}`}>{offer.price}</span>
                     </div>
                   </div>
 

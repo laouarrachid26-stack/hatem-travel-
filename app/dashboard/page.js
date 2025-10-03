@@ -19,15 +19,20 @@ export default function DashboardPage() {
       totalOffers: offers.length,
       totalBookings: bookings.length,
       pendingBookings: bookings.filter(b => b.status === 'pending').length,
-      revenue: bookings.length * 1500 // Mock calculation
+      acceptedBookings: bookings.filter(b => b.status === 'accepted').length,
+      confirmedBookings: bookings.filter(b => b.status === 'confirmed').length,
+      rejectedBookings: bookings.filter(b => b.status === 'rejected').length,
+      revenue: bookings.filter(b => b.status === 'confirmed').length * 1500 // Mock calculation
     })
   }, [])
 
   const statCards = [
-    { icon: '✈️', label: 'Total Offers', value: stats.totalOffers, color: 'blue' },
-    { icon: '📝', label: 'Total Bookings', value: stats.totalBookings, color: 'green' },
-    { icon: '⏳', label: 'Pending', value: stats.pendingBookings, color: 'yellow' },
-    { icon: '💰', label: 'Revenue', value: `$${stats.revenue.toLocaleString()}`, color: 'purple' },
+    { icon: '📝', label: 'Total Bookings', value: stats.totalBookings, color: 'blue' },
+    { icon: '⏳', label: 'Pending Review', value: stats.pendingBookings, color: 'yellow' },
+    { icon: '✅', label: 'Accepted', value: stats.acceptedBookings, color: 'green' },
+    { icon: '🎫', label: 'Confirmed', value: stats.confirmedBookings, color: 'purple' },
+    { icon: '❌', label: 'Rejected', value: stats.rejectedBookings, color: 'red' },
+    { icon: '💰', label: 'Revenue', value: `$${stats.revenue.toLocaleString()}`, color: 'emerald' },
   ]
 
   return (
@@ -38,7 +43,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         {statCards.map((stat, index) => (
           <div
             key={index}

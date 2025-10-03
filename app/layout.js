@@ -1,5 +1,6 @@
 import './globals.css'
 import ThemeProvider from '../components/ThemeProvider'
+import { LanguageProvider } from '../contexts/LanguageContext'
 
 export const metadata = {
   title: 'Hatem Travel - Your Gateway to the World | Best Travel Agency',
@@ -56,7 +57,9 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ThemeProvider>
-          {children}
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

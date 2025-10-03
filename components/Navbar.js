@@ -5,6 +5,8 @@ import { useTheme } from 'next-themes'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useLanguage } from '../contexts/LanguageContext'
+import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -12,6 +14,7 @@ export default function Navbar() {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const pathname = usePathname()
+  const { t } = useLanguage()
 
   useEffect(() => {
     setMounted(true)
@@ -23,12 +26,13 @@ export default function Navbar() {
   }, [])
 
   const menuItems = [
-    { name: 'Home', path: '/' },
-    { name: 'Destinations', path: '/destinations' },
-    { name: 'Services', path: '/services' },
-    { name: 'About', path: '/about' },
-    { name: 'Offers', path: '/offers' },
-    { name: 'Contact', path: '/contact' }
+    { name: t('nav.home'), path: '/' },
+    { name: t('nav.destinations'), path: '/destinations' },
+    { name: t('nav.virtualTours'), path: '/virtual-tours' },
+    { name: t('nav.calculator'), path: '/calculator' },
+    { name: t('nav.offers'), path: '/offers' },
+    { name: t('nav.blog'), path: '/blog' },
+    { name: t('nav.contact'), path: '/contact' }
   ]
 
   return (
@@ -71,6 +75,9 @@ export default function Navbar() {
                 </span>
               </Link>
             ))}
+            
+            {/* Language Switcher */}
+            <LanguageSwitcher scrolled={scrolled} />
             
             {/* Dark Mode Toggle */}
             {mounted && (
@@ -122,6 +129,11 @@ export default function Navbar() {
                 </div>
               </Link>
             ))}
+            {/* Language Switcher for Mobile */}
+            <div className="py-2">
+              <LanguageSwitcher scrolled={true} className="w-full" />
+            </div>
+            
             {mounted && (
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}

@@ -9,12 +9,31 @@ export default function BookingForm() {
   const [submitted, setSubmitted] = useState(false)
 
   const onSubmit = (data) => {
-    console.log('Booking Data:', data)
+    // Create booking object with unique ID and timestamp
+    const booking = {
+      id: Date.now().toString(),
+      ...data,
+      status: 'pending',
+      submittedAt: new Date().toISOString(),
+      confirmationNumber: `HT${Date.now().toString().slice(-6)}`
+    }
+
+    // Get existing bookings from localStorage
+    const existingBookings = JSON.parse(localStorage.getItem('bookings') || '[]')
+    
+    // Add new booking
+    const updatedBookings = [booking, ...existingBookings]
+    
+    // Save to localStorage
+    localStorage.setItem('bookings', JSON.stringify(updatedBookings))
+    
+    console.log('Booking saved:', booking)
     setSubmitted(true)
+    
     setTimeout(() => {
       setSubmitted(false)
       reset()
-    }, 3000)
+    }, 5000)
   }
 
   return (
@@ -203,9 +222,12 @@ export default function BookingForm() {
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-6 p-4 bg-green-100 dark:bg-green-900 border border-green-400 dark:border-green-600 text-green-700 dark:text-green-200 rounded-lg text-center"
+              className="mt-6 p-6 bg-green-100 dark:bg-green-900 border border-green-400 dark:border-green-600 text-green-700 dark:text-green-200 rounded-lg text-center"
             >
-              ✅ Thank you! Your booking request has been submitted. We'll contact you soon!
+              <div className="text-4xl mb-3">🎉</div>
+              <h3 className="text-xl font-bold mb-2">Booking Request Submitted!</h3>
+              <p className="mb-2">✅ Thank you! Your booking request has been submitted successfully.</p>
+              <p className="text-sm opacity-80">Our travel experts will review your request and contact you within 24 hours.</p>
             </motion.div>
           )}
         </motion.div>
